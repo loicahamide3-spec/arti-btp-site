@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ARTI BTP | Bâtir le Bénin, de l'étude au chantier</title>
+<meta name="description" content="ARTI BTP, bureau d'études et entreprise de BTP au Bénin : études techniques et environnementales, bâtiments publics, assainissement, pistes et dalots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#13202B;
+  --nuit-2:#1B2B38;
+  --laterite:#D2541E;
+  --laterite-fonce:#A93F12;
+  --sable:#F4F1EC;
+  --blanc:#FFFFFF;
+  --gris:#5E6B76;
+  --signal:#F5B700;
+  --display:"Big Shoulders Display",Impact,sans-serif;
+  --texte:"Manrope",system-ui,sans-serif;
+  --max:1280px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texte);font-size:17px;line-height:1.65;color:var(--nuit);background:var(--blanc);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+h2{font-size:clamp(2.6rem,4.8vw,4.4rem);font-weight:900}
+.surtitre{display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;color:var(--laterite);margin-bottom:22px}
+.surtitre::before{content:"";width:36px;height:3px;background:var(--laterite)}
+
+/* Repères de maquette */
+.a-completer{background:rgba(245,183,0,.32);box-shadow:inset 0 -3px 0 var(--signal);border-radius:2px}
+body.sans-reperes .a-completer{background:none;box-shadow:none}
+.repere{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--signal);color:var(--nuit);font-size:13.5px;font-weight:600;padding:9px 10px 9px 16px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.repere button{font:inherit;font-weight:700;background:var(--nuit);color:#fff;border:0;border-radius:30px;padding:6px 14px;cursor:pointer}
+body.sans-reperes .repere,body.sans-reperes .illu{display:none}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--texte);font-weight:700;font-size:16px;text-decoration:none;padding:16px 28px;border-radius:50px;border:2px solid var(--laterite);background:var(--laterite);color:#fff;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.btn:hover{background:var(--laterite-fonce);border-color:var(--laterite-fonce);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn.clair{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.btn.clair:hover{background:#fff;color:var(--nuit);border-color:#fff}
+
+/* En-tête */
+.entete{position:fixed;inset:0 0 auto 0;z-index:50;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;transition:height .35s}
+.entete.solide{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);color:var(--nuit);box-shadow:0 1px 0 rgba(19,32,43,.08)}
+.entete.solide .wrap{height:72px}
+.logo{display:flex;align-items:center;gap:0;text-decoration:none;font-family:var(--display);font-weight:900;font-size:32px;line-height:1;letter-spacing:.02em}
+.logo b{background:var(--laterite);color:#fff;padding:3px 8px 2px;margin-left:6px;font-weight:900}
+.nav{display:flex;align-items:center;gap:36px}
+.nav a{text-decoration:none;font-weight:600;font-size:15.5px;position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--laterite);transition:right .3s var(--ease)}
+.nav a:not(.btn):hover::after{right:0}
+.nav .btn{padding:11px 22px;font-size:15px}
+.menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;position:relative}
+.menu-btn span,.menu-btn span::before{position:absolute;left:14px;right:14px;height:2px;background:currentColor;content:"";transition:transform .3s}
+.menu-btn span{top:23px}
+.menu-btn span::before{left:0;right:0;top:-6px}
+.menu-btn[aria-expanded="true"] span{transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(-90deg)}
+
+/* Hero */
+.hero{position:relative;height:100vh;min-height:640px;color:#fff;overflow:hidden;background:var(--nuit)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.actif{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.slide.actif img{animation:zoom 8s linear forwards}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,32,43,.55) 0%,rgba(19,32,43,.15) 35%,rgba(19,32,43,.35) 60%,rgba(19,32,43,.92) 100%)}
+.hero-contenu{position:absolute;inset:auto 0 0 0;z-index:2;padding-bottom:110px}
+.hero h1{font-size:clamp(3.4rem,min(9vw,15vh),9.5rem);font-weight:900;line-height:.9}
+.hero h1 .l{display:block;overflow:hidden;padding-top:.12em;margin-top:-.12em}
+.hero h1 .l span{display:block}
+.hero h1 .l2 span{color:var(--laterite)}
+.hero-bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:28px}
+.hero-bas p{max-width:34em;font-size:18.5px;color:rgba(255,255,255,.88)}
+.hero-bas .actions{display:flex;flex-wrap:wrap;gap:14px}
+.indicateurs{position:absolute;z-index:3;left:0;right:0;bottom:34px}
+.indicateurs .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.indic{background:none;border:0;color:rgba(255,255,255,.65);text-align:left;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding-top:12px;position:relative}
+.indic::before,.indic i{content:"";position:absolute;top:0;left:0;height:3px;right:0;background:rgba(255,255,255,.28)}
+.indic i{right:auto;width:0;background:#fff}
+.indic.actif{color:#fff}
+.indic.actif i{animation:barre 7s linear forwards}
+@keyframes barre{to{width:100%}}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 .l span{transform:translateY(105%);animation:monte 1s var(--ease) forwards}
+  .hero h1 .l2 span{animation-delay:.15s}
+  .hero-bas{opacity:0;animation:apparait .9s ease .6s forwards}
+}
+@keyframes monte{to{transform:none}}
+@keyframes apparait{to{opacity:1}}
+
+/* Bande défilante */
+.bande{background:var(--laterite);color:#fff;overflow:hidden;padding:20px 0;white-space:nowrap}
+.bande-piste{display:inline-flex;animation:defile 38s linear infinite}
+.bande span{font-family:var(--display);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.02em;display:inline-flex;align-items:center;gap:36px;padding-right:36px}
+.bande span::after{content:"";width:12px;height:12px;background:var(--nuit);transform:rotate(45deg)}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bande-piste{animation:none}.slide.actif img{animation:none;transform:none}.indic.actif i{animation:none;width:100%}}
+
+section{padding:130px 0}
+
+/* À propos */
+.apropos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.collage{position:relative;height:620px}
+.collage .ph{position:absolute;overflow:hidden;border-radius:4px}
+.collage .ph img{width:100%;height:100%;object-fit:cover}
+.collage .p1{inset:0 22% 18% 0}
+.collage .p2{inset:46% 0 0 38%;border:10px solid #fff}
+.badge-flottant{position:absolute;left:-24px;bottom:40px;background:var(--nuit);color:#fff;padding:22px 26px;border-radius:4px;max-width:270px;z-index:2}
+.badge-flottant strong{display:block;font-family:var(--display);font-size:40px;white-space:nowrap;font-weight:900;line-height:1;color:var(--laterite)}
+.badge-flottant span{font-size:14.5px;font-weight:600}
+.apropos p.intro{font-size:21px;font-weight:600;line-height:1.5;margin:28px 0 18px}
+.apropos p{color:#3b4954}
+.points{list-style:none;margin:30px 0 40px;display:grid;gap:14px}
+.points li{display:flex;gap:14px;font-weight:600}
+.points li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--laterite) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* Chiffres */
+.chiffres{background:var(--sable);padding:90px 0}
+.chiffres .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.chiffre{border-top:2px solid var(--nuit);padding-top:20px}
+.chiffre .n{font-family:var(--display);font-weight:900;font-size:clamp(3.6rem,7vw,6rem);line-height:1;color:var(--laterite)}
+.chiffre p{font-weight:600;margin-top:8px}
+
+/* Expertises */
+.entete-section{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:60px}
+.entete-section p{max-width:30em;color:#3b4954;font-size:18px}
+.cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.carte{position:relative;height:520px;overflow:hidden;border-radius:4px;color:#fff;isolation:isolate}
+.carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s var(--ease)}
+.carte::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,32,43,0) 30%,rgba(19,32,43,.92) 100%);transition:background .5s}
+.carte-txt{position:absolute;left:0;right:0;bottom:0;padding:28px}
+.carte h3{font-size:36px;font-weight:800}
+.carte p{font-size:15.5px;color:rgba(255,255,255,.85);max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .4s,margin .4s}
+.carte:hover img,.carte:focus-within img{transform:scale(1.08)}
+.carte:hover::before,.carte:focus-within::before{background:linear-gradient(180deg,rgba(19,32,43,.1) 0%,rgba(169,63,18,.95) 100%)}
+.carte:hover p,.carte:focus-within p{max-height:160px;opacity:1;margin-top:12px}
+.carte .num{position:absolute;top:22px;right:24px;font-family:var(--display);font-weight:800;font-size:18px;border:1.5px solid rgba(255,255,255,.6);border-radius:30px;padding:2px 12px}
+
+/* Réalisations */
+.realisations{background:var(--nuit);color:#fff;overflow:hidden}
+.realisations .entete-section p{color:#b9c4cd}
+.fleches{display:flex;gap:12px}
+.fleches button{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.fleches button:hover{background:var(--laterite);border-color:var(--laterite)}
+.fleches svg{width:22px;height:22px}
+.piste{display:grid;grid-auto-flow:column;grid-auto-columns:min(560px,82vw);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(32px,calc((100vw - var(--max))/2 + 32px)) 10px;scrollbar-width:none;cursor:grab}
+.piste::-webkit-scrollbar{display:none}
+.projet{scroll-snap-align:start;background:var(--nuit-2);border-radius:4px;overflow:hidden}
+.projet .ph{position:relative;height:330px;overflow:hidden}
+.projet .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.projet:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;top:18px;left:18px;background:var(--laterite);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:30px}
+.illu{position:absolute;right:14px;bottom:12px;font-size:11.5px;font-weight:600;background:rgba(245,183,0,.92);color:var(--nuit);padding:3px 8px;border-radius:3px}
+.projet-txt{padding:28px 30px 32px}
+.projet .annee{font-family:var(--display);font-weight:800;font-size:22px;color:var(--laterite)}
+.projet h3{font-size:34px;font-weight:800;margin:6px 0 12px;line-height:.98}
+.projet .lieu{color:#b9c4cd;font-size:15.5px}
+.projet dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.projet dt{font-size:13px;color:#8d9aa5}
+.projet dd{font-weight:600;font-size:15px}
+.projet.vide{display:grid;place-items:center;text-align:center;border:2px dashed rgba(255,255,255,.25);background:transparent;padding:40px}
+.projet.vide h3{font-size:40px}
+
+/* Carte du Bénin */
+.implantation .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.carte-benin{position:relative;max-width:360px;margin:0 auto}
+.carte-benin svg{width:100%;height:auto;overflow:visible}
+.pays{fill:var(--sable);stroke:var(--nuit);stroke-width:2;stroke-linejoin:round}
+.pin circle.c{fill:var(--laterite)}
+.pin circle.halo{fill:var(--laterite);opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+.pin text{font-family:var(--texte);font-weight:800;font-size:15px;fill:var(--nuit)}
+.pin text.sous{font-weight:500;font-size:12.5px;fill:var(--gris)}
+.ville circle{fill:var(--nuit)}
+.ville text{font-family:var(--texte);font-weight:600;font-size:13px;fill:var(--gris)}
+@keyframes pulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pin circle.halo{animation:none}}
+.communes{list-style:none;margin-top:34px;display:grid;gap:0}
+.communes li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid rgba(19,32,43,.14)}
+.communes li:first-child{border-top:1px solid rgba(19,32,43,.14)}
+.communes strong{font-family:var(--display);font-size:32px;font-weight:800;text-transform:uppercase;line-height:1}
+.communes span{color:var(--gris);font-weight:600;font-size:15px;text-align:right}
+
+/* Méthode */
+.methode{background:var(--sable)}
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;position:relative;counter-reset:e}
+.etapes::before{content:"";position:absolute;left:0;right:0;top:31px;height:3px;background:rgba(19,32,43,.15)}
+.etapes::after{content:"";position:absolute;left:0;top:31px;height:3px;width:var(--prog,0%);background:var(--laterite);transition:width 1.8s var(--ease)}
+.etapes li{counter-increment:e;position:relative;z-index:1}
+.etapes li::before{content:"0" counter(e);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--blanc);border:3px solid var(--nuit);font-family:var(--display);font-weight:900;font-size:24px;margin-bottom:26px;transition:background .4s,border-color .4s,color .4s}
+.etapes.vu li::before{background:var(--laterite);border-color:var(--laterite);color:#fff}
+.etapes.vu li:nth-child(2)::before{transition-delay:.35s}
+.etapes.vu li:nth-child(3)::before{transition-delay:.7s}
+.etapes.vu li:nth-child(4)::before{transition-delay:1.05s}
+.etapes.vu li:nth-child(5)::before{transition-delay:1.4s}
+.etapes h3{font-size:28px;font-weight:800;margin-bottom:10px}
+.etapes p{font-size:15.5px;color:#3b4954}
+
+/* Appel à l'action */
+.cta{position:relative;padding:150px 0;color:#fff;text-align:center;overflow:hidden;isolation:isolate}
+.cta img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;z-index:-2}
+.cta::before{content:"";position:absolute;inset:0;background:rgba(19,32,43,.72);z-index:-1}
+.cta h2{font-size:clamp(3rem,7.5vw,6.6rem);max-width:12em;margin:0 auto 34px}
+.cta p{max-width:34em;margin:0 auto 38px;color:rgba(255,255,255,.88);font-size:18.5px}
+
+/* Contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px}
+.coord{list-style:none;display:grid;gap:26px;margin-top:40px}
+.coord li{display:flex;gap:18px;align-items:flex-start}
+.coord .ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sable);display:grid;place-items:center}
+.coord .ic svg{width:22px;height:22px;stroke:var(--laterite);fill:none;stroke-width:2}
+.coord small{display:block;color:var(--gris);font-size:13.5px;font-weight:600}
+.coord span{font-weight:700;font-size:18px}
+form{background:var(--sable);padding:44px;border-radius:4px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form h3{grid-column:1/-1;font-size:38px;font-weight:800}
+label{display:grid;gap:8px;font-size:14px;font-weight:700}
+label.large{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--nuit);background:#fff;border:1.5px solid #dcd8d1;border-radius:4px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--laterite);box-shadow:0 0 0 4px rgba(210,84,30,.15)}
+form .btn{justify-self:start}
+.confirmation{grid-column:1/-1;font-weight:700;color:var(--laterite-fonce);min-height:1.5em}
+
+footer{background:var(--nuit);color:#9fb0bd;padding:80px 0 40px}
+.pied{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo{color:#fff;margin-bottom:18px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;font-size:14px}
+
+/* Apparition au défilement */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .rv.vu{opacity:1;transform:none}
+  .rv-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease)}
+  .rv-img.vu{clip-path:inset(0 0 0 0)}
+}
+
+/* Responsive */
+@media (max-width:1080px){
+  .cartes{grid-template-columns:1fr 1fr}
+  .carte{height:420px}
+  .carte p{max-height:none;opacity:1;margin-top:10px}
+  .apropos .wrap,.implantation .wrap,.contact .wrap{grid-template-columns:1fr;gap:60px}
+  .etapes{grid-template-columns:1fr;gap:34px}
+  .etapes::before,.etapes::after{left:30px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .etapes::after{height:var(--prog,0%);bottom:auto}
+  .etapes li{padding-left:94px}
+  .etapes li::before{position:absolute;left:0;top:0;margin:0}
+  .chiffres .wrap{grid-template-columns:1fr 1fr}
+  .pied{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:90px 0}
+  .menu-btn{display:block}
+  .nav{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;background:var(--nuit);color:#fff;flex-direction:column;justify-content:center;gap:30px;font-size:22px;transform:translateY(-100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+  .nav.ouvert{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+  .entete.menu-ouvert{backdrop-filter:none;background:transparent;box-shadow:none}
+  .nav a{font-size:26px;font-family:var(--display);text-transform:uppercase;font-weight:800}
+  .menu-btn{z-index:2}
+  .entete.menu-ouvert{color:#fff}
+  .hero-contenu{padding-bottom:110px}
+  .indicateurs .wrap{gap:10px}
+  .indic{font-size:11.5px}
+  .collage{height:440px}
+  .badge-flottant{left:0;bottom:0}
+  .cartes{grid-template-columns:1fr}
+  form{grid-template-columns:1fr;padding:28px}
+  .pied{grid-template-columns:1fr}
+  .communes li{flex-direction:column;gap:6px}
+  .communes span{text-align:left}
+  .repere{left:12px;right:12px;bottom:12px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="repere" role="note">
+  <span>Maquette ARTI BTP | zones jaunes à compléter</span>
+  <button type="button" id="masquer">Masquer</button>
+</div>
+
+<header class="entete" id="entete">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="ARTI BTP, accueil">ARTI<b>BTP</b></a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#apropos">L'entreprise</a>
+      <a href="#expertises">Expertises</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#methode">Méthode</a>
+      <a class="btn" href="#contact">Demander un devis</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+</header>
+
+<main id="accueil">
+
+<section class="hero" aria-label="Présentation" style="padding:0">
+  <div class="slide actif"><img src="https://images.unsplash.com/photo-1692729996655-b3676d34f598?w=2000&q=80&auto=format&fit=crop" alt="Vue aérienne d'une route bitumée qui serpente dans la végétation"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1709714398528-eb8b8df26732?w=2000&q=80&auto=format&fit=crop" alt="Bâtiment en béton en construction avec une grue"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1694521787162-5373b598945c?w=2000&q=80&auto=format&fit=crop" alt="Ouvriers sur une dalle en béton pendant la pose des armatures"></div>
+
+  <div class="hero-contenu">
+    <div class="wrap">
+      <h1><span class="l"><span>Bâtir le Bénin,</span></span><span class="l l2"><span>de l'étude au chantier</span></span></h1>
+      <div class="hero-bas">
+        <p>Bureau d'études et entreprise de BTP, ARTI BTP conçoit et accompagne les bâtiments publics, les ouvrages d'assainissement et les dalots des communes béninoises.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn clair" href="#realisations">Nos réalisations</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="indicateurs">
+    <div class="wrap">
+      <button class="indic actif" type="button" data-i="0"><i></i>Routes et pistes</button>
+      <button class="indic" type="button" data-i="1"><i></i>Bâtiments publics</button>
+      <button class="indic" type="button" data-i="2"><i></i>Suivi de chantier</button>
+    </div>
+  </div>
+</section>
+
+<div class="bande" aria-hidden="true">
+  <div class="bande-piste">
+    <span>Études techniques</span><span>Études d'impact environnemental</span><span>Centres de santé</span><span>Écoles</span><span>Marchés communaux</span><span>Assainissement</span><span>Dalots</span><span>Suivi de chantier</span>
+    <span>Études techniques</span><span>Études d'impact environnemental</span><span>Centres de santé</span><span>Écoles</span><span>Marchés communaux</span><span>Assainissement</span><span>Dalots</span><span>Suivi de chantier</span>
+  </div>
+</div>
+
+<section class="apropos" id="apropos">
+  <div class="wrap">
+    <div class="collage">
+      <div class="ph p1 rv-img"><img src="https://images.unsplash.com/photo-1644778055925-cf45809c2c17?w=1100&q=80&auto=format&fit=crop" alt="Deux techniciens en casque de chantier"></div>
+      <div class="ph p2 rv-img"><img src="https://images.unsplash.com/photo-1698846296220-e44d9d4b9100?w=900&q=80&auto=format&fit=crop" alt="Plan d'un bâtiment dessiné à la main"></div>
+      <div class="badge-flottant rv"><strong>Nord et Sud</strong><span>Des références dans le Borgou et l'Atlantique</span></div>
+    </div>
+    <div class="rv">
+      <p class="surtitre">L'entreprise</p>
+      <h2>Un ouvrage solide commence par une étude sérieuse</h2>
+      <p class="intro">ARTI BTP met l'ingénierie au service des communes, des projets publics et des maîtres d'ouvrage privés du Bénin.</p>
+      <p>Nous prenons votre projet dès la première visite de terrain : relevés, plans, métrés, étude d'impact, dossier d'appel d'offres, puis contrôle des travaux. Une seule équipe, du croquis jusqu'à la réception.</p>
+      <ul class="points">
+        <li>Dossiers conformes au code des marchés publics</li>
+        <li>Ouvrages pensés pour les sols et les saisons des pluies du Bénin</li>
+        <li>Travail en groupement avec d'autres bureaux pour les missions importantes</li>
+      </ul>
+      <a class="btn" href="#contact">Parler à un ingénieur <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="chiffres">
+  <div class="wrap">
+    <div class="chiffre rv"><div class="n"><span class="a-completer"><span data-compte="10">0</span>+</span></div><p>Années d'expérience</p></div>
+    <div class="chiffre rv"><div class="n"><span class="a-completer"><span data-compte="40">0</span>+</span></div><p>Projets étudiés</p></div>
+    <div class="chiffre rv"><div class="n"><span data-compte="2">0</span>+</div><p>Départements d'intervention</p></div>
+    <div class="chiffre rv"><div class="n"><span class="a-completer"><span data-compte="100">0</span>%</span></div><p>Dossiers livrés dans les délais</p></div>
+  </div>
+</div>
+
+<section class="expertises" id="expertises">
+  <div class="wrap">
+    <div class="entete-section rv">
+      <div><p class="surtitre">Expertises</p><h2>Ce que nous construisons</h2></div>
+      <p>Quatre métiers, une même exigence : des ouvrages utiles, durables et simples à entretenir pour les communes.</p>
+    </div>
+    <div class="cartes">
+      <a class="carte rv" href="#contact">
+        <img src="https://images.unsplash.com/photo-1698846296220-e44d9d4b9100?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+        <span class="num">01</span>
+        <div class="carte-txt"><h3>Études techniques</h3><p>Relevés, avant projets, plans d'exécution, métrés, devis estimatifs et études d'impact environnemental.</p></div>
+      </a>
+      <a class="carte rv" href="#contact">
+        <img src="https://images.unsplash.com/photo-1691147421207-d4274cfb482d?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+        <span class="num">02</span>
+        <div class="carte-txt"><h3>Bâtiments publics</h3><p>Centres de santé, maternités, écoles, marchés et boutiques communales, logements de fonction.</p></div>
+      </a>
+      <a class="carte rv" href="#contact">
+        <img src="https://images.unsplash.com/photo-1766330301961-6366c58297d0?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+        <span class="num">03</span>
+        <div class="carte-txt"><h3>Assainissement et voirie</h3><p>Caniveaux, collecte des eaux pluviales, aménagement de voies et d'espaces urbains.</p></div>
+      </a>
+      <a class="carte rv" href="#contact">
+        <img src="https://images.unsplash.com/photo-1763241841248-012e2c943f19?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+        <span class="num">04</span>
+        <div class="carte-txt"><h3>Pistes et dalots</h3><p>Dalots simples et doubles pour garder pistes et routes praticables toute l'année.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="realisations" id="realisations">
+  <div class="wrap">
+    <div class="entete-section rv">
+      <div><p class="surtitre">Réalisations</p><h2>Nos références</h2></div>
+      <div class="fleches">
+        <button type="button" id="prec" aria-label="Projet précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="suiv" aria-label="Projet suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="piste" id="piste" tabindex="0" aria-label="Liste des réalisations, faire défiler horizontalement">
+    <article class="projet">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1740825961434-e9287638592b?w=1100&q=80&auto=format&fit=crop" alt="" loading="lazy"><span class="tag">Santé et élevage</span><span class="illu">Photo d'illustration</span></div>
+      <div class="projet-txt">
+        <p class="annee">2017</p>
+        <h3>Maternité, logement de sage-femme et marché à bétail</h3>
+        <p class="lieu">Ogamoin et Gninsy, commune de Pèrèrè, Borgou</p>
+        <dl><div><dt>Maître d'ouvrage</dt><dd>Commune de Pèrèrè</dd></div><div><dt>Mission</dt><dd>Études techniques</dd></div><div><dt>Financement</dt><dd>FADeC affecté santé</dd></div></dl>
+      </div>
+    </article>
+    <article class="projet">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1621355254227-14b1001a91c9?w=1100&q=80&auto=format&fit=crop" alt="" loading="lazy"><span class="tag">Commerce et franchissement</span><span class="illu">Photo d'illustration</span></div>
+      <div class="projet-txt">
+        <p class="annee">2017</p>
+        <h3>Modules de boutiques et dalot double</h3>
+        <p class="lieu">Guinagourou, Pèrèrè centre et Gninsy, Borgou</p>
+        <dl><div><dt>Maître d'ouvrage</dt><dd>Commune de Pèrèrè</dd></div><div><dt>Mission</dt><dd>Études techniques</dd></div><div><dt>Financement</dt><dd>FADeC non affecté</dd></div></dl>
+      </div>
+    </article>
+    <article class="projet">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1534097575056-ddba81f714c8?w=1100&q=80&auto=format&fit=crop" alt="" loading="lazy"><span class="tag">Assainissement</span><span class="illu">Photo d'illustration</span></div>
+      <div class="projet-txt">
+        <p class="annee">2017</p>
+        <h3>Assainissement et aménagement d'infrastructures</h3>
+        <p class="lieu">Commune de Toffo, Atlantique</p>
+        <dl><div><dt>Maître d'ouvrage</dt><dd>Commune de Toffo</dd></div><div><dt>Mission</dt><dd>Études détaillées et environnementales, en groupement avec HEROS GC</dd></div><div><dt>Financement</dt><dd>FADeC non affecté</dd></div></dl>
+      </div>
+    </article>
+    <article class="projet vide">
+      <div><h3 class="a-completer">Vos projets récents</h3><p style="color:#b9c4cd;margin-top:12px">Ajouter ici les réalisations depuis 2018, avec leurs photos.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="implantation">
+  <div class="wrap">
+    <div class="carte-benin rv">
+      <svg viewBox="-20 -20 380 660" role="img" aria-labelledby="titre-carte">
+        <title id="titre-carte">Carte du Bénin montrant les communes de Pèrèrè, dans le Borgou, et de Toffo, dans l'Atlantique</title>
+        <path class="pays" d="M190.4 600.2L108.4 611.9L84.0 542.6L88.5 312.0L68.5 291.3L64.7 242.0L30.3 206.9L0.0 177.2L12.6 124.3L46.7 113.0L66.9 69.1L115.4 59.7L137.1 29.7L170.4 0.3L205.9 0.0L281.6 57.8L277.7 91.1L300.0 150.7L280.5 191.1L290.9 218.1L242.8 280.3L212.2 311.1L193.5 374.4L196.1 438.3L190.4 600.2Z"/>
+        <g class="ville"><circle cx="184.2" cy="290.8" r="4"/><text x="176" y="312" text-anchor="end">Parakou</text></g>
+        <g class="ville"><circle cx="163.4" cy="589" r="4"/><text x="200" y="594">Cotonou</text></g>
+        <g class="pin"><circle class="halo" cx="219.9" cy="244.6" r="9"/><circle class="c" cx="219.9" cy="244.6" r="9"/><text x="202" y="240" text-anchor="end">Pèrèrè</text><text class="sous" x="202" y="256" text-anchor="end">Borgou</text></g>
+        <g class="pin"><circle class="halo" cx="129.7" cy="540.8" r="9"/><circle class="c" cx="129.7" cy="540.8" r="9"/><text x="-12" y="536">Toffo</text><text class="sous" x="-12" y="552">Atlantique</text></g>
+      </svg>
+    </div>
+    <div class="rv">
+      <p class="surtitre">Implantation</p>
+      <h2>Du Borgou à l'Atlantique</h2>
+      <p style="margin-top:24px;color:#3b4954;font-size:18px;max-width:32em">Nos équipes interviennent partout où une commune a besoin d'un ouvrage, des zones rurales du Nord aux communes du Sud.</p>
+      <ul class="communes">
+        <li><strong>Pèrèrè</strong><span>Santé, élevage, commerce, franchissement</span></li>
+        <li><strong>Toffo</strong><span>Assainissement et aménagement</span></li>
+        <li><strong class="a-completer">Autres communes</strong><span>À compléter</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="methode" id="methode">
+  <div class="wrap">
+    <div class="entete-section rv">
+      <div><p class="surtitre">Méthode</p><h2>Cinq étapes, zéro surprise</h2></div>
+      <p>Chaque étape se termine par un document que vous validez. Vous savez toujours où en est votre projet.</p>
+    </div>
+    <ol class="etapes" id="etapes">
+      <li><h3>Visite et relevés</h3><p>Sur le site avec vous, nous relevons le terrain et listons vos besoins.</p></li>
+      <li><h3>Avant projet sommaire</h3><p>Plusieurs variantes, chacune avec un premier coût estimé.</p></li>
+      <li><h3>Avant projet détaillé</h3><p>Plans, notes de calcul, métrés et devis de la variante retenue.</p></li>
+      <li><h3>Dossier d'appel d'offres</h3><p>Pièces écrites et dessinées prêtes pour la mise en concurrence.</p></li>
+      <li><h3>Suivi des travaux</h3><p>Contrôle du chantier jusqu'à la réception de l'ouvrage.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cta">
+  <img src="https://images.unsplash.com/photo-1600241005059-71de13374958?w=2000&q=80&auto=format&fit=crop" alt="" loading="lazy" id="cta-img">
+  <div class="wrap rv">
+    <h2>Votre commune a un projet ? Construisons-le ensemble.</h2>
+    <p>École, centre de santé, marché, caniveau ou dalot : décrivez-nous votre besoin, un ingénieur vous rappelle pour organiser une première visite.</p>
+    <a class="btn" href="#contact">Demander un devis gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <p class="surtitre">Contact</p>
+      <h2>Parlons de votre projet</h2>
+      <ul class="coord">
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Téléphone</small><span class="a-completer">+229 01 00 00 00 00</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>E-mail</small><span class="a-completer">contact@artibtp.bj</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Bureau</small><span class="a-completer">Adresse, ville, Bénin</span></div></li>
+      </ul>
+    </div>
+    <form id="formulaire" class="rv" novalidate>
+      <h3>Demande de devis</h3>
+      <label>Nom et prénom<input name="nom" autocomplete="name" required></label>
+      <label>Structure<input name="structure" placeholder="Mairie, ONG, entreprise…"></label>
+      <label>Téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Type de projet
+        <select name="type"><option>Bâtiment public</option><option>Assainissement</option><option>Piste ou dalot</option><option>Étude d'impact environnemental</option><option>Autre</option></select>
+      </label>
+      <label class="large">Votre projet<textarea name="message" placeholder="Lieu, ouvrage souhaité, échéance, financement prévu"></textarea></label>
+      <button class="btn" type="submit">Envoyer la demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <p class="confirmation" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied">
+      <div>
+        <a class="logo" href="#accueil">ARTI<b>BTP</b></a>
+        <p style="max-width:26em">Bureau d'études et entreprise de bâtiment et travaux publics au service des communes du Bénin.</p>
+      </div>
+      <div><h4>Navigation</h4><ul><li><a href="#apropos">L'entreprise</a></li><li><a href="#expertises">Expertises</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Informations légales</h4><ul><li>RCCM <span class="a-completer">à compléter</span></li><li>IFU <span class="a-completer">à compléter</span></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="annee"></span> ARTI BTP. Tous droits réservés.</span><span>Photos d'illustration : Unsplash</span></div>
+  </div>
+</footer>
+
+<script>
+const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('annee').textContent = new Date().getFullYear();
+document.getElementById('masquer').onclick = () => document.body.classList.add('sans-reperes');
+
+/* En-tête */
+const entete = document.getElementById('entete');
+const majEntete = () => entete.classList.toggle('solide', scrollY > 60);
+addEventListener('scroll', majEntete, {passive:true}); majEntete();
+
+/* Menu mobile */
+const mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+const fermer = () => { nav.classList.remove('ouvert'); entete.classList.remove('menu-ouvert'); mb.setAttribute('aria-expanded', false); };
+mb.onclick = () => { const o = nav.classList.toggle('ouvert'); entete.classList.toggle('menu-ouvert', o); mb.setAttribute('aria-expanded', o); };
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fermer));
+
+/* Diaporama */
+const slides = [...document.querySelectorAll('.slide')], indics = [...document.querySelectorAll('.indic')];
+let cur = 0, minuteur;
+function montrer(i){
+  slides[cur].classList.remove('actif'); indics[cur].classList.remove('actif');
+  cur = i;
+  void indics[cur].offsetWidth;
+  slides[cur].classList.add('actif'); indics[cur].classList.add('actif');
+  clearTimeout(minuteur);
+  if (!reduit) minuteur = setTimeout(() => montrer((cur + 1) % slides.length), 7000);
+}
+indics.forEach(b => b.onclick = () => montrer(+b.dataset.i));
+montrer(0);
+
+/* Apparitions et compteurs */
+function compter(el){
+  const fin = +el.dataset.compte, t0 = performance.now(), d = 1600;
+  const pas = t => { const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(pas); };
+  reduit ? el.textContent = fin : requestAnimationFrame(pas);
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('vu');
+  e.target.querySelectorAll('.rv-img').forEach(x => x.classList.add('vu'));
+  e.target.querySelectorAll('[data-compte]').forEach(compter);
+  if (e.target.id === 'etapes') e.target.style.setProperty('--prog', '100%');
+  io.unobserve(e.target);
+}), {threshold:.2});
+document.querySelectorAll('.rv,.collage,#etapes').forEach(el => io.observe(el));
+
+/* Défilement des réalisations */
+const piste = document.getElementById('piste');
+const largeur = () => piste.querySelector('.projet').offsetWidth + 24;
+document.getElementById('suiv').onclick = () => piste.scrollBy({left: largeur(), behavior:'smooth'});
+document.getElementById('prec').onclick = () => piste.scrollBy({left: -largeur(), behavior:'smooth'});
+let glisse = null;
+piste.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; glisse = {x:e.clientX, s:piste.scrollLeft}; piste.style.scrollSnapType = 'none'; piste.style.cursor = 'grabbing'; });
+addEventListener('pointermove', e => { if (glisse) piste.scrollLeft = glisse.s - (e.clientX - glisse.x); });
+addEventListener('pointerup', () => { if (!glisse) return; glisse = null; piste.style.scrollSnapType = ''; piste.style.cursor = ''; });
+
+/* Parallaxe légère du bandeau final */
+const ctaImg = document.getElementById('cta-img');
+if (!reduit) addEventListener('scroll', () => {
+  const r = ctaImg.parentElement.getBoundingClientRect();
+  if (r.bottom > 0 && r.top < innerHeight) ctaImg.style.transform = `translateY(${(r.top / innerHeight) * -60}px)`;
+}, {passive:true});
+
+/* Formulaire de la maquette */
+document.getElementById('formulaire').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, msg = f.querySelector('.confirmation');
+  if (!f.nom.value.trim() || !f.tel.value.trim()) {
+    msg.textContent = 'Indiquez votre nom et votre téléphone pour que nous puissions vous rappeler.';
+    (f.nom.value.trim() ? f.tel : f.nom).focus(); return;
+  }
+  msg.textContent = 'Demande envoyée. Dans la version en ligne, elle arrivera directement chez ARTI BTP.';
+  f.reset();
+});
+</script>
+</body>
+</html>
